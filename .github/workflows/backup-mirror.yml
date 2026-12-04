@@ -41,5 +41,9 @@ jobs:
       - name: Push mirror to backup repo
         run: |
           cd repo.git
+          # Push branches and tags only. A --mirror clone also holds GitHub's
+          # read-only refs/pull/* refs, which GitHub refuses ("deny updating a
+          # hidden ref"). --prune still deletes branches/tags removed here.
           GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
-            git push --mirror git@github.com:ARBarrySeal/rosesli-website-backup.git
+            git push --prune git@github.com:ARBarrySeal/rosesli-website-backup.git \
+              '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
