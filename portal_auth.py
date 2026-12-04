@@ -1,14 +1,21 @@
 import json
 import os
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import wraps
 
 import bcrypt
 import jwt
 from flask import (
-    Blueprint, current_app, g, jsonify,
-    make_response, redirect, render_template, request, session,
+    Blueprint,
+    current_app,
+    g,
+    jsonify,
+    make_response,
+    redirect,
+    render_template,
+    request,
+    session,
 )
 
 import portal_db
@@ -101,7 +108,7 @@ def generate_temp_password() -> str:
 
 def encode_jwt(payload: dict, *, lifetime: timedelta | None = None) -> str:
     data = dict(payload)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     data["iat"] = int(now.timestamp())
     data["exp"] = now + (lifetime or timedelta(hours=SESSION_HOURS))
     return jwt.encode(data, current_app.config["JWT_SECRET"], algorithm="HS256")
@@ -243,7 +250,7 @@ def login():
         (email, company),
     )
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     # Account locked? — refuse before even checking the password (no oracle).
     if user and user["locked_until"] and user["locked_until"] > now:
@@ -251,7 +258,7 @@ def login():
         return jsonify(
             ok=False,
             error=f"Account temporarily locked. Try again after "
-                  f"{user['locked_until'].astimezone(timezone.utc).strftime('%H:%M UTC')}.",
+                  f"{user['locked_until'].astimezone(UTC).strftime('%H:%M UTC')}.",
         ), 423
 
     bad_credentials = (
@@ -432,7 +439,7 @@ def forgot_password():
                       company=company, metadata={"via": "forgot_password"})
         else:
             token   = make_token()
-            expires = datetime.now(timezone.utc) + timedelta(hours=1)
+            expires = datetime.now(UTC) + timedelta(hours=1)
             portal_db.execute(
                 "UPDATE portal_users SET reset_token = %s, reset_expires = %s WHERE id = %s",
                 (token, expires, user["id"]),
@@ -453,7 +460,7 @@ def reset_password(token):
     user = portal_db.query_one(
         "SELECT id, email FROM portal_users "
         "WHERE reset_token = %s AND reset_expires > %s AND company = %s",
-        (token, datetime.now(timezone.utc), company),
+        (token, datetime.now(UTC), company),
     )
     if not user:
         return render_template("portal_reset_password.html", invalid=True)
@@ -488,7 +495,7 @@ def setup_account(token):
     user = portal_db.query_one(
         "SELECT id, full_name, email, role FROM portal_users "
         "WHERE invite_token = %s AND invite_expires > %s AND company = %s AND active = FALSE",
-        (token, datetime.now(timezone.utc), company),
+        (token, datetime.now(UTC), company),
     )
     if not user:
         return render_template("portal_setup_account.html", invalid=True)

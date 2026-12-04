@@ -12,16 +12,15 @@ Covers the genuinely-new Phase 6 work:
   * /portal/pay/submit creates the master invoice and redirects to its detail
   * the interpreter sidebar exposes the Submit-for-Payment link
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import psycopg2
 import pytest
 
 import portal_db
 from portal_auth import hash_password
-
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase6_12345!"
@@ -144,7 +143,10 @@ def test_billable_excludes_other_interpreters_jobs(world):
 
 
 def test_billable_excludes_already_invoiced(world):
-    from portal_interpreter_invoices import billable_jobs_for_interpreter, create_master_invoice
+    from portal_interpreter_invoices import (
+        billable_jobs_for_interpreter,
+        create_master_invoice,
+    )
     job = _mk_job(status="completed", interpreter_1_id=world["int"], duration="2")
     create_master_invoice(COMPANY, world["int"], [job])
     rows = billable_jobs_for_interpreter(COMPANY, world["int"])

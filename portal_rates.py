@@ -5,7 +5,7 @@ work resolves to the new rate even if already booked; records dated before the
 effective date are frozen. `portal_users.interpreter_rate` stays synced to the
 currently-effective rate so existing autocomplete APIs keep working.
 """
-from datetime import date, time, timedelta
+from datetime import date, timedelta
 
 import portal_db
 

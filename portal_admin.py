@@ -1,19 +1,32 @@
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import psycopg2
 from flask import (
-    Blueprint, abort, flash, g, jsonify, redirect, render_template, request,
+    Blueprint,
+    abort,
+    flash,
+    g,
+    jsonify,
+    redirect,
+    render_template,
+    request,
 )
 
 import portal_db
 import portal_rates
 from portal_audit import log as audit_log
 from portal_auth import (
-    DEFAULT_PASSWORD, admin_required, hash_password, login_required, make_token,
+    DEFAULT_PASSWORD,
+    admin_required,
+    hash_password,
+    login_required,
+    make_token,
 )
 from portal_email import (
-    send_default_password_email, send_invite_email, send_test_email,
+    send_default_password_email,
+    send_invite_email,
+    send_test_email,
 )
 
 admin_bp = Blueprint("admin", __name__)
@@ -76,7 +89,7 @@ def invite():
                                home_url="/", default_pw_flow=True)
 
     token   = make_token()
-    expires = datetime.now(timezone.utc) + timedelta(hours=48)
+    expires = datetime.now(UTC) + timedelta(hours=48)
 
     portal_db.execute(
         "INSERT INTO portal_users (email, full_name, role, company, invite_token, invite_expires, active) "

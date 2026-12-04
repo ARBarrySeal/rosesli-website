@@ -19,15 +19,15 @@ Covers the genuinely-new Phase 4 work:
   * removed fields (client_name, client_address, setting, deaf_clients,
     interpreter search box) are gone from the rendered form
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 
 import portal_db
 from portal_auth import hash_password
-from portal_jobs import _interpreters_for_form, _clients
+from portal_jobs import _clients, _interpreters_for_form
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase4Rework_12345!"

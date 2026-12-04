@@ -9,9 +9,9 @@ Covers:
   * the broadcast email's schedule line is zip-only, never the full street
     address (6.2) — verified directly against portal_email._job_when_zip_only
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 

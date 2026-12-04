@@ -13,7 +13,6 @@ from werkzeug.exceptions import Forbidden, NotFound
 import portal_storage
 from portal_storage import GCSStorage, LocalStorage, _safe_stored_name
 
-
 # ─── Filename safety ──────────────────────────────────────────────────────────
 
 
@@ -31,9 +30,8 @@ def test_safe_stored_name_accepts_uuid_filename():
     "",
 ])
 def test_safe_stored_name_rejects_traversal_or_hidden(bad):
-    with Flask(__name__).test_request_context():
-        with pytest.raises(Forbidden):
-            _safe_stored_name(bad)
+    with Flask(__name__).test_request_context(), pytest.raises(Forbidden):
+        _safe_stored_name(bad)
 
 
 # ─── LocalStorage ──────────────────────────────────────────────────────────────
@@ -83,17 +81,15 @@ def test_local_storage_download_returns_attachment(tmp_path):
 def test_local_storage_download_missing_file_404(tmp_path):
     backend = LocalStorage(str(tmp_path))
     app = Flask(__name__)
-    with app.test_request_context():
-        with pytest.raises(NotFound):
-            backend.download("dod", "nonexistent.pdf", "x.pdf")
+    with app.test_request_context(), pytest.raises(NotFound):
+        backend.download("dod", "nonexistent.pdf", "x.pdf")
 
 
 def test_local_storage_download_rejects_traversal(tmp_path):
     backend = LocalStorage(str(tmp_path))
     app = Flask(__name__)
-    with app.test_request_context():
-        with pytest.raises(Forbidden):
-            backend.download("dod", "../escape.pdf", "escape.pdf")
+    with app.test_request_context(), pytest.raises(Forbidden):
+        backend.download("dod", "../escape.pdf", "escape.pdf")
 
 
 # ─── GCSStorage (fake bucket — no google-cloud-storage required) ──────────────
@@ -156,9 +152,8 @@ def test_gcs_storage_download_returns_blob(gcs_backend):
 
 def test_gcs_storage_download_missing_blob_404(gcs_backend):
     app = Flask(__name__)
-    with app.test_request_context():
-        with pytest.raises(NotFound):
-            gcs_backend.download("dod", "missing.pdf", "x.pdf")
+    with app.test_request_context(), pytest.raises(NotFound):
+        gcs_backend.download("dod", "missing.pdf", "x.pdf")
 
 
 def test_gcs_storage_delete_idempotent(gcs_backend):

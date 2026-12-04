@@ -2,11 +2,18 @@ import json
 import mimetypes
 import os
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from flask import (
-    Blueprint, abort, flash, g, jsonify, make_response,
-    redirect, render_template, request,
+    Blueprint,
+    abort,
+    flash,
+    g,
+    jsonify,
+    make_response,
+    redirect,
+    render_template,
+    request,
 )
 from werkzeug.utils import secure_filename
 
@@ -16,9 +23,17 @@ import portal_mfa
 import portal_storage
 from portal_audit import log as audit_log
 from portal_auth import (
-    COMPANY_NAMES, SESSION_HOURS, _password_too_weak, _set_session_cookie,
-    admin_required, check_password, decode_jwt, encode_jwt,
-    generate_temp_password, hash_password, login_required, rotate_csrf_token,
+    COMPANY_NAMES,
+    SESSION_HOURS,
+    _password_too_weak,
+    _set_session_cookie,
+    admin_required,
+    check_password,
+    decode_jwt,
+    encode_jwt,
+    generate_temp_password,
+    hash_password,
+    login_required,
 )
 
 # All 50 states, alphabetical by code — shared by profile and assignment forms
@@ -288,8 +303,9 @@ def profile():
             )
 
         elif action == "set_rate" and is_admin_view and user["company"] == "rosesli":
-            import portal_rates
             from datetime import date as _date
+
+            import portal_rates
             rate_raw = (request.form.get("new_rate") or "").strip()
             eff_raw  = (request.form.get("effective_date") or "").strip()
             try:
@@ -548,7 +564,7 @@ def w9_upload():
         portal_db.execute(
             "INSERT INTO profile_w9 (user_id, company, year, gcs_key, original_name, uploaded_at) "
             "VALUES (%s, %s, %s, %s, %s, NOW())",
-            (target_uid, company, datetime.now(timezone.utc).year,
+            (target_uid, company, datetime.now(UTC).year,
              stored_name, secure_filename(f.filename)),
         )
     except Exception:

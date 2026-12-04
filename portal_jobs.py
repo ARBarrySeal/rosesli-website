@@ -5,7 +5,14 @@ read-only view of jobs assigned to them. Everything is scoped by company so
 the DoD portal never sees Rose SLI assignments.
 """
 from flask import (
-    Blueprint, abort, flash, g, jsonify, redirect, render_template, request,
+    Blueprint,
+    abort,
+    flash,
+    g,
+    jsonify,
+    redirect,
+    render_template,
+    request,
 )
 
 import portal_db
@@ -438,7 +445,7 @@ def assignment_detail(job_id):
     offers = interpreters = None
     active_interpreter_count = None
     if role == "admin":
-        from portal_offers import offers_for_job, active_interpreter_emails
+        from portal_offers import active_interpreter_emails, offers_for_job
         offers = offers_for_job(job_id, company)
         interpreters = interpreters_for_category(company, job.get("assignment_type"))
         active_interpreter_count = len(active_interpreter_emails(company))

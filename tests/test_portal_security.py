@@ -18,7 +18,6 @@ import pytest
 import portal_db
 from portal_auth import hash_password
 
-
 COMPANY = os.environ.get("COMPANY_ID", "dod")
 TEST_EMAIL = "pytest-security@example.test"
 TEST_PASSWORD = "PytestSecurity12345!"

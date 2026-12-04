@@ -1,8 +1,8 @@
 """Phase 1 (2026-07-22 batch) — individual job-linked invoices, auto-split
 differentials, expenses, edit/lock, list split, bulk submit.
 """
-import re
 import json
+import re
 import secrets
 from datetime import date, time
 
@@ -195,7 +195,7 @@ def test_billable_jobs_excludes_job_linked_invoice(world):
 
 # ── 4. parse_expenses — informational only, never priced ───────────────────
 
-from portal_admin import parse_expenses  # noqa: E402
+from portal_admin import parse_expenses
 
 
 def test_parse_expenses_collects_category_and_note_only():

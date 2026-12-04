@@ -9,17 +9,22 @@ same event_date cannot be offered/accepted/confirmed again for that date.
 
 Company-scoped throughout (g.user["company"]); DoD and Rose SLI never mix.
 """
-from datetime import datetime
 
 from flask import (
-    Blueprint, abort, flash, g, redirect, render_template, request, url_for,
+    Blueprint,
+    abort,
+    flash,
+    g,
+    redirect,
+    render_template,
+    request,
 )
 
 import portal_db
 import portal_email
 from portal_audit import log as audit_log
 from portal_auth import admin_required, login_required
-from portal_availability import available_interpreters, is_unavailable
+from portal_availability import is_unavailable
 from portal_jobs import _name_for, add_job_interpreter, job_interpreter_rows
 
 offers_bp = Blueprint("offers", __name__)

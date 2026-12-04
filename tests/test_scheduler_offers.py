@@ -10,16 +10,15 @@ Coverage:
   * Decline → drops out of the interpreter's pending list
   * Offering to an unavailable interpreter is skipped (no offer row)
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 
 import portal_db
 from portal_auth import hash_password
 from portal_availability import is_unavailable
-
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestSched12345!"

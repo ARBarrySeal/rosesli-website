@@ -23,7 +23,6 @@ import portal_rates
 from portal_auth import hash_password
 from portal_client_invoices import DIFFERENTIALS, diff_options_json
 
-
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase4_12345!"
 
@@ -171,7 +170,7 @@ def test_client_rate_change_recalcs_future_unpaid_only(world):
     assert summary["jobs"] == 1
     assert summary["client_invoices"] == 1
 
-    get = lambda t, i: portal_db.query_one(f"SELECT * FROM {t} WHERE id = %s", (i,))  # noqa: E731
+    get = lambda t, i: portal_db.query_one(f"SELECT * FROM {t} WHERE id = %s", (i,))
     assert float(get("jobs", j_future)["client_rate"]) == 150.0
     assert float(get("jobs", j_past)["client_rate"]) == 120.0     # earlier service date frozen
     assert float(get("jobs", j_done)["client_rate"]) == 120.0     # completed frozen
@@ -190,7 +189,7 @@ def test_client_rate_change_recalcs_future_unpaid_only(world):
 
 def test_interpreter_rate_change_recalcs_unsubmitted_unpaid(world):
     uid = world["int"]
-    mk = lambda dos, status, submitted: portal_db.execute(  # noqa: E731
+    mk = lambda dos, status, submitted: portal_db.execute(
         "INSERT INTO invoices (user_id, amount, status, submitted, date_of_service, "
         "  duration_hours, base_rate, differential, rate_applied) "
         "VALUES (%s, 170, %s, %s, %s, 2, 80, '5', 85) RETURNING id",
@@ -204,7 +203,7 @@ def test_interpreter_rate_change_recalcs_unsubmitted_unpaid(world):
                                     created_by=world["admin"])
     assert summary["interpreter_invoices"] == 1
 
-    get = lambda i: portal_db.query_one("SELECT * FROM invoices WHERE id = %s", (i,))  # noqa: E731
+    get = lambda i: portal_db.query_one("SELECT * FROM invoices WHERE id = %s", (i,))
     o = get(i_open)
     assert float(o["base_rate"]) == 100.0
     assert float(o["rate_applied"]) == 105.0        # base 100 + $5 differential

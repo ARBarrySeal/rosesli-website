@@ -26,19 +26,19 @@ def test_hash_password_produces_different_hashes():
 
 
 def test_check_password_correct():
-    from portal_auth import hash_password, check_password
+    from portal_auth import check_password, hash_password
     h = hash_password("mypassword")
     assert check_password("mypassword", h) is True
 
 
 def test_check_password_wrong():
-    from portal_auth import hash_password, check_password
+    from portal_auth import check_password, hash_password
     h = hash_password("mypassword")
     assert check_password("wrongpassword", h) is False
 
 
 def test_encode_decode_jwt(app):
-    from portal_auth import encode_jwt, decode_jwt
+    from portal_auth import decode_jwt, encode_jwt
     with app.app_context():
         # PyJWT 2.10+ enforces RFC 7519: sub must be a string.
         token = encode_jwt({"sub": "42", "role": "client", "company": "dod", "email": "a@b.com"})

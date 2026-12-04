@@ -11,16 +11,15 @@ shipped with the Usked scheduler and is exercised by test_scheduler_offers.py):
   * Scheduler emails route to PORTAL_TEST_EMAIL when set (offer/confirm/withdraw)
   * Interpreter specialty drives offers-by-category sorting
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 
 import portal_db
 import portal_email
 from portal_auth import hash_password
-
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase4_12345!"

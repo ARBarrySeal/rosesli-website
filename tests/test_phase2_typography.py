@@ -18,7 +18,6 @@ import pytest
 import portal_db
 from portal_auth import hash_password
 
-
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase2_12345!"
 

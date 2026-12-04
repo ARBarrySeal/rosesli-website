@@ -9,16 +9,15 @@ Covers:
     user documents never appear on the assignment detail's document list
   * only admins and interpreters staffed on the job can reach a job document
 """
+import datetime as dt
 import io
 import os
 import secrets
-import datetime as dt
 
 import pytest
 
 import portal_db
 from portal_auth import hash_password
-
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase7_12345!"

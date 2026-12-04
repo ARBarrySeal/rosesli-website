@@ -1,4 +1,5 @@
 import os
+
 import pytest
 
 os.environ.setdefault("TESTING", "1")
@@ -12,9 +13,11 @@ os.environ.setdefault("COMPANY_ID", "rosesli")
 os.environ.setdefault("APP_URL", "http://localhost:8080")
 
 import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from main import app as flask_app
+
 
 @pytest.fixture()
 def app():

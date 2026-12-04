@@ -6,7 +6,13 @@ the picker down to people who are free on the job's date. Company-scoped like th
 rest of the portal so DoD never sees Rose SLI availability.
 """
 from flask import (
-    Blueprint, abort, flash, g, redirect, render_template, request,
+    Blueprint,
+    abort,
+    flash,
+    g,
+    redirect,
+    render_template,
+    request,
 )
 
 import portal_db
@@ -125,8 +131,7 @@ def add_block():
     if not start:
         flash("A start date is required.", "error")
         return redirect("/portal/availability")
-    if end < start:
-        end = start
+    end = max(end, start)
 
     all_day = request.form.get("all_day") != "0"
     start_time = None if all_day else (request.form.get("start_time") or "").strip() or None

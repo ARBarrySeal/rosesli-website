@@ -40,20 +40,22 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=1)
 logging.basicConfig(level=logging.INFO)
 
 from portal_limiter import limiter
+
 if _testing:
     app.config["RATELIMIT_ENABLED"] = False
 limiter.init_app(app)
 
 import portal_db
-from portal_auth import auth_bp
-from portal_api import api_bp
 from portal_admin import admin_bp
-from portal_pages import pages_bp
-from portal_jobs import jobs_bp
-from portal_client_invoices import client_inv_bp
+from portal_api import api_bp
+from portal_auth import auth_bp
 from portal_availability import availability_bp
-from portal_offers import offers_bp
+from portal_client_invoices import client_inv_bp
 from portal_interpreter_invoices import interp_inv_bp
+from portal_jobs import jobs_bp
+from portal_offers import offers_bp
+from portal_pages import pages_bp
+
 app.register_blueprint(auth_bp)
 app.register_blueprint(api_bp)
 app.register_blueprint(admin_bp)
@@ -93,7 +95,8 @@ def _inject_company():
     return {"company_id": os.environ.get("COMPANY_ID", "dod")}
 
 
-from portal_pages import CERT_OPTIONS, SPECIALTY_OPTIONS, US_STATES  # noqa: E402
+from portal_pages import CERT_OPTIONS, SPECIALTY_OPTIONS, US_STATES
+
 app.jinja_env.globals["us_states"] = US_STATES
 app.jinja_env.globals["cert_options"] = CERT_OPTIONS
 app.jinja_env.globals["specialty_options"] = SPECIALTY_OPTIONS

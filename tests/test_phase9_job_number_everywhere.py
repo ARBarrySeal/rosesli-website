@@ -7,10 +7,10 @@ job_number to the surfaces that were still missing it: interpreter invoice
 list/detail, client invoice list/detail/review, the calendar's fallback
 label, and the job-related notification emails.
 """
-import re
-import os
-import secrets
 import datetime as dt
+import os
+import re
+import secrets
 
 import pytest
 

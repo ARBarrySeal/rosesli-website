@@ -7,12 +7,10 @@ from __future__ import annotations
 
 import json
 import secrets
-from base64 import b32encode
-from typing import Iterable
+from collections.abc import Iterable
 
 import bcrypt
 import pyotp
-
 
 ISSUER = "DOD Cyber Portal"
 

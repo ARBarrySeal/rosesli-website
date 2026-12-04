@@ -1,5 +1,7 @@
 import secrets
+
 from flask import Blueprint, g, jsonify, session
+
 from portal_auth import login_required
 
 api_bp = Blueprint("api", __name__)

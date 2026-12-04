@@ -16,9 +16,9 @@ time already shown):
   * 8.8 declining greys out that interpreter's option in THIS assignment's
     edit-form dropdown only, not on other assignments
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 

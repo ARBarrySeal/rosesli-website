@@ -5,7 +5,6 @@ non-archived interpreter's email from their profile — the list Phase 6's
 "Broadcast to all interpreters" blast will send to.
 """
 import os
-import secrets
 
 import pytest
 

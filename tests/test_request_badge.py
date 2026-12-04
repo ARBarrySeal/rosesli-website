@@ -12,7 +12,6 @@ lock the in-portal signal:
 """
 import os
 import secrets
-import datetime as dt
 
 import pytest
 

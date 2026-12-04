@@ -11,15 +11,14 @@ Covers the genuinely-new Phase 5 work:
     for admins); employees are forbidden
   * Client sidebar exposes the Requests link
 """
+import datetime as dt
 import os
 import secrets
-import datetime as dt
 
 import pytest
 
 import portal_db
 from portal_auth import hash_password
-
 
 COMPANY = os.environ.get("COMPANY_ID", "rosesli")
 PW = "PytestPhase5_12345!"

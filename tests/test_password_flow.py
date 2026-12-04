@@ -19,7 +19,10 @@ import pytest
 
 import portal_db
 from portal_auth import (
-    DEFAULT_PASSWORD, check_password, generate_temp_password, hash_password,
+    DEFAULT_PASSWORD,
+    check_password,
+    generate_temp_password,
+    hash_password,
 )
 
 COMPANY = os.environ.get("COMPANY_ID", "dod")

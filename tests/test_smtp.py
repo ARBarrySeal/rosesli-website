@@ -13,7 +13,6 @@ import portal_db
 import portal_email
 from portal_auth import encode_jwt, hash_password
 
-
 COMPANY = os.environ.get("COMPANY_ID", "dod")
 TEST_EMAIL = "pytest-smtp@example.test"
 
